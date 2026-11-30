@@ -19,3 +19,6 @@ ROOT_PID=$!
 echo "Waiting for update to complete..."
 wait $NPM_PID && echo "✓ NPM global packages updated"
 wait $ROOT_PID && echo "✓ Dependencies updated"
+
+echo "Migrating biome config..."
+(cd "$WORKSPACE_ROOT" && npx biome migrate --write) && echo "✓ Biome migrated"
